@@ -1,0 +1,12 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+*.dll binary
+*.epub binary
+*.pdf binary
+
+# Files that nobody needs in a download.
+/.editorconfig  export-ignore
+/.gitattributes export-ignore
+/.gitignore     export-ignore
+/tests          export-ignore

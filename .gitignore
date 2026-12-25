@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Copies Godot makes of a library while the editor is open
+~*.dll
+
+# Build output of the PDF part
+build/
+
+# Scenes that open books on one computer only
+/books/*.tscn
+
+# Files the system leaves behind
+.DS_Store
+Thumbs.db
