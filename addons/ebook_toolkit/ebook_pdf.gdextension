@@ -1,0 +1,12 @@
+[configuration]
+
+entry_symbol = "ebook_pdf_init"
+compatibility_minimum = "4.5"
+
+[libraries]
+
+windows.x86_64 = "res://addons/ebook_toolkit/bin/windows/ebook_pdf.x86_64.dll"
+
+[dependencies]
+
+windows.x86_64 = { "res://addons/ebook_toolkit/bin/windows/pdfium.dll": "" }
