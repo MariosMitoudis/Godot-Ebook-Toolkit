@@ -159,5 +159,6 @@ Copy the result and the PDFium library into `bin/<system>/`, then add both to
 
 ## Licences
 
-`bin/licenses` holds the licences of PDFium, the libraries inside it, and godot-cpp.
-Include them with any app you release.
+Ebook Toolkit is under the [MIT licence](LICENSE). `bin/licenses` holds the licences of
+PDFium, the libraries inside it, and godot-cpp. Include all of them with any app you
+release.

@@ -28,8 +28,11 @@ The [addon's guide](addons/ebook_toolkit/README.md) covers the rest, including i
 Open this repository as a Godot project and press F5 for the reading app. The other scenes
 are listed in [examples/README.md](examples/README.md).
 
-## Third-party software
+## Licence
+
+Ebook Toolkit is under the [MIT licence](LICENSE).
 
 The PDF part uses [PDFium](https://pdfium.googlesource.com/pdfium/) and
-[godot-cpp](https://github.com/godotengine/godot-cpp). Their licences are in
-[addons/ebook_toolkit/bin/licenses](addons/ebook_toolkit/bin/licenses).
+[godot-cpp](https://github.com/godotengine/godot-cpp), which have their own licences in
+[addons/ebook_toolkit/bin/licenses](addons/ebook_toolkit/bin/licenses). The Edgar Allan Poe
+book is covered in [examples/README.md](examples/README.md).
