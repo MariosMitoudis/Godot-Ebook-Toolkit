@@ -1,0 +1,98 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://examples/poe_book.gd" id="1"]
+[ext_resource type="Script" path="res://examples/book_3d.gd" id="2"]
+[ext_resource type="PackedScene" path="res://examples/text_reader.tscn" id="3"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.05, 0.04, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.75, 1, 1)
+ambient_light_energy = 0.3
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.3, 0.18, 0.11, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="table"]
+material = SubResource("wood")
+size = Vector3(2.4, 0.05, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="wax"]
+albedo_color = Color(0.93, 0.88, 0.76, 1)
+
+[sub_resource type="CylinderMesh" id="candle"]
+material = SubResource("wax")
+top_radius = 0.022
+bottom_radius = 0.024
+height = 0.14
+
+[sub_resource type="StandardMaterial3D" id="fire"]
+shading_mode = 0
+albedo_color = Color(1, 0.78, 0.36, 1)
+
+[sub_resource type="SphereMesh" id="flame"]
+material = SubResource("fire")
+radius = 0.009
+height = 0.04
+
+[node name="PoeBook" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Camera" type="Camera3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(0, 0.5, 0.62)
+rotation = Vector3(-0.68, 0, 0)
+fov = 45.0
+
+[node name="Table" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.025, 0)
+mesh = SubResource("table")
+
+[node name="Candle" type="MeshInstance3D" parent="."]
+position = Vector3(0.25, 0.07, -0.08)
+mesh = SubResource("candle")
+
+[node name="Flame" type="MeshInstance3D" parent="Candle"]
+position = Vector3(0, 0.092, 0)
+mesh = SubResource("flame")
+
+[node name="Light" type="OmniLight3D" parent="Candle"]
+unique_name_in_owner = true
+position = Vector3(-0.02, 0.2, 0.08)
+light_color = Color(1, 0.76, 0.46, 1)
+light_energy = 0.9
+omni_range = 1.8
+
+[node name="Book" type="Area3D" parent="."]
+unique_name_in_owner = true
+position = Vector3(-0.03, 0.021, 0.02)
+rotation = Vector3(-1.5708, 0, 0.2)
+script = ExtResource("2")
+file_path = "res://books/edgar-allan-poe_short-fiction.pdf"
+height = 0.3
+thickness = 0.04
+binding_color = Color(0.13, 0.12, 0.14, 1)
+
+[node name="Screen" type="CanvasLayer" parent="."]
+
+[node name="Hint" type="Label" parent="Screen"]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -50.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Click the book to read"
+
+[node name="TextReader" parent="Screen" instance=ExtResource("3")]
+unique_name_in_owner = true
+visible = false

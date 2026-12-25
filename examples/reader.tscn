@@ -1,0 +1,140 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://examples/reader.gd" id="1"]
+[ext_resource type="Script" path="res://addons/ebook_toolkit/nodes/book_view.gd" id="2"]
+[ext_resource type="Script" path="res://addons/ebook_toolkit/nodes/ebook.gd" id="3"]
+
+[node name="Reader" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+file_path = "res://books/edgar-allan-poe_short-fiction.pdf"
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.17, 0.14, 0.13, 1)
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Bar" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+
+[node name="Open" type="Button" parent="Box/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Open book"
+
+[node name="Previous" type="Button" parent="Box/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "<"
+
+[node name="Next" type="Button" parent="Box/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = ">"
+
+[node name="Smaller" type="Button" parent="Box/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "A-"
+
+[node name="Larger" type="Button" parent="Box/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "A+"
+
+[node name="TwoPages" type="CheckButton" parent="Box/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+button_pressed = true
+text = "Two pages"
+
+[node name="Original" type="CheckButton" parent="Box/Bar"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+text = "Original pages"
+
+[node name="Contents" type="OptionButton" parent="Box/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+custom_minimum_size = Vector2(220, 0)
+clip_text = true
+fit_to_longest_item = false
+disabled = true
+
+[node name="Status" type="Label" parent="Box/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Open an EPUB or PDF, or drop one here"
+text_overrun_behavior = 3
+
+[node name="Search" type="LineEdit" parent="Box/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+placeholder_text = "Search"
+
+[node name="Pages" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2
+
+[node name="Left" type="Control" parent="Box/Pages" node_paths=PackedStringArray("book")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2")
+book = NodePath("../../../Ebook")
+
+[node name="Right" type="Control" parent="Box/Pages" node_paths=PackedStringArray("book")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2")
+book = NodePath("../../../Ebook")
+page_offset = 1
+page_alignment = 0.0
+
+[node name="Dialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Open book"
+file_mode = 0
+access = 2
+use_native_dialog = true
+filters = PackedStringArray("*.epub, *.pdf ; Books")
+
+[node name="Password" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "This PDF needs a password"
+size = Vector2i(360, 110)
+
+[node name="PasswordText" type="LineEdit" parent="Password"]
+unique_name_in_owner = true
+secret = true
+
+[node name="Ebook" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")
